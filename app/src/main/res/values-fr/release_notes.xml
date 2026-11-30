@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="release_notes_1_19">
+        <item>📦 L’appli est trois fois plus légère : mises à jour plus rapides</item>
+    </string-array>
+
     <string-array name="release_notes_1_18">
         <item>🔆 La prochaine alarme à sonner est encadrée dans la liste</item>
     </string-array>

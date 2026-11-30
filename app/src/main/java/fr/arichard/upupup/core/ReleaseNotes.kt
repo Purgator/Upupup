@@ -11,6 +11,7 @@ object ReleaseNotes {
 
     // Add each release here, newest first, and keep its EN/FR resource arrays in sync.
     private val entries = listOf(
+        "1.19" to R.array.release_notes_1_19,
         "1.18" to R.array.release_notes_1_18,
         "1.17" to R.array.release_notes_1_17,
         "1.16" to R.array.release_notes_1_16,
