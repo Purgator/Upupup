@@ -34,7 +34,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 drops the unused parts of AppCompat/Material/Kotlin (most of the APK) and
+            // the resources only they referenced. Names are kept (see proguard-rules.pro).
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
         }
@@ -47,6 +50,12 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    // The app is translated in English and French only: drop the libraries' other
+    // translations, which would only ever show up as stray words in an English UI.
+    androidResources {
+        localeFilters += listOf("en", "fr")
     }
 
     buildFeatures {
